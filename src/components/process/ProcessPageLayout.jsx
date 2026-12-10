@@ -27,7 +27,7 @@ export default function ProcessPageLayout({ num, title, tagline, intro, phases, 
               to="/contact"
               className="inline-flex items-center gap-2 bg-accent text-white text-sm font-medium px-6 py-3 rounded-sm hover:bg-accent/90 transition-colors font-body"
             >
-              Book a strategy call <span className="text-base">↗</span>
+              Book a free consult <span className="text-base">↗</span>
             </Link>
             <Link
               to="/pricing"

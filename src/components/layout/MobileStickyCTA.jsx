@@ -11,7 +11,7 @@ export default function MobileStickyCTA() {
         to="/contact"
         className="w-full inline-flex items-center justify-center gap-2 bg-accent text-white text-sm font-medium py-3 rounded-sm hover:bg-accent/90 transition-colors font-body tracking-wide"
       >
-        BOOK A STRATEGY CALL <span className="text-base">↗</span>
+        BOOK A FREE CONSULT <span className="text-base">↗</span>
       </Link>
     </div>
   );

@@ -39,7 +39,7 @@ export default function Team() {
       <CTASection
         headline="Want This Team in Your Corner?"
         subtext="We pair hands-on expertise with an AI-first approach, so every client gets seasoned judgment backed by faster research, sharper analysis, and clearer reporting. Bring us a business problem and we'll bring the people, the process, and the AI to solve it."
-        buttonText="Book a strategy call" />
+        buttonText="Book a free consult" />
       
     </>);
 

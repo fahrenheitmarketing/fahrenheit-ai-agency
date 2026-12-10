@@ -164,7 +164,7 @@ export default function Services() {
       <CTASection
         headline="Not sure where to start?"
         subtext="Book a free 30-minute strategy call. We'll assess your biggest opportunities and tell you exactly which services will move the needle."
-        buttonText="Book a strategy call"
+        buttonText="Book a free consult"
       />
     </>
   );
