@@ -7,6 +7,8 @@ const PricingPanels = lazy(loadPanels);
 const PricingBelowFold = lazy(loadBelowFold);
 
 const TITLE = 'Marketing and Website Pricing Guide | Fahrenheit Marketing';
+const CANONICAL = 'https://fahrenheitmarketing.com/promo-pricing-guide';
+const DESCRIPTION = "See what a website, marketing retainer or cold email program costs at Fahrenheit Marketing, what's included, and how to compare agencies before you hire.";
 const PRICE_LINES = {
   website: 'from $7,500',
   retainer: 'from $3,500/mo',
@@ -45,9 +47,39 @@ export default function PromoPricingGuide() {
     meta.setAttribute('name', 'robots');
     meta.setAttribute('content', 'noindex, follow');
     document.head.appendChild(meta);
+
+    // Canonical and meta description; previous values are restored on unmount.
+    const upsert = (selector, create) => {
+      let el = document.head.querySelector(selector);
+      const created = !el;
+      if (!el) {
+        el = create();
+        document.head.appendChild(el);
+      }
+      return { el, created };
+    };
+    const desc = upsert('meta[name="description"]', () => {
+      const m = document.createElement('meta');
+      m.setAttribute('name', 'description');
+      return m;
+    });
+    const prevDesc = desc.created ? null : desc.el.getAttribute('content');
+    desc.el.setAttribute('content', DESCRIPTION);
+    const canonical = upsert('link[rel="canonical"]', () => {
+      const l = document.createElement('link');
+      l.setAttribute('rel', 'canonical');
+      return l;
+    });
+    const prevHref = canonical.created ? null : canonical.el.getAttribute('href');
+    canonical.el.setAttribute('href', CANONICAL);
+
     return () => {
       document.title = prevTitle;
       meta.remove();
+      if (desc.created) desc.el.remove();
+      else if (prevDesc !== null) desc.el.setAttribute('content', prevDesc);
+      if (canonical.created) canonical.el.remove();
+      else if (prevHref !== null) canonical.el.setAttribute('href', prevHref);
     };
   }, []);
 
