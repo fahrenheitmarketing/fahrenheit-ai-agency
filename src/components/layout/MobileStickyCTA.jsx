@@ -3,7 +3,7 @@ import { Link, useLocation } from 'react-router-dom';
 
 export default function MobileStickyCTA() {
   const location = useLocation();
-  if (location.pathname === '/contact') return null;
+  if (location.pathname === '/contact' || location.pathname === '/promo-pricing-guide') return null;
 
   return (
     <div className="lg:hidden fixed bottom-0 left-0 right-0 z-40 p-3 bg-background/95 backdrop-blur-sm border-t border-border">

@@ -19,7 +19,7 @@ const pageNames = {
 export default function SiteLayout() {
   const location = useLocation();
   const pageName = pageNames[location.pathname] || 'Unknown Page';
-  const isPromo = location.pathname === '/promo-retainer' || location.pathname === '/promo-website';
+  const isPromo = location.pathname === '/promo-retainer' || location.pathname === '/promo-website' || location.pathname === '/promo-pricing-guide';
 
   useEffect(() => {
     if (location.hash) {

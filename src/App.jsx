@@ -35,6 +35,7 @@ import BastropTX from './pages/locations/BastropTX';
 import PromoRetainer from './pages/PromoRetainer';
 import PromoWebsite from './pages/PromoWebsite';
 import Portfolio from './pages/Portfolio';
+import PromoPricingGuide from './pages/PromoPricingGuide';
 import CyberMonday from './pages/CyberMonday';
 import Diagnose from './pages/process/Diagnose';
 import Deploy from './pages/process/Deploy';
@@ -92,6 +93,7 @@ const AuthenticatedApp = () => {
         <Route path="/sample-page" element={<Navigate to="/" replace />} />
         <Route path="/promo-retainer" element={<PromoRetainer />} />
         <Route path="/promo-website" element={<PromoWebsite />} />
+        <Route path="/promo-pricing-guide" element={<PromoPricingGuide />} />
         <Route path="/process/diagnose" element={<Diagnose />} />
         <Route path="/process/deploy" element={<Deploy />} />
         <Route path="/process/scale" element={<Scale />} />

@@ -32,6 +32,14 @@ const KINDS: Record<string, { title: string; subject: string; to: string[]; from
     title: 'New inquiry from the Email Marketing page', subject: 'Email Marketing Inquiry', to: [RCASAS, SBOSCH], fromName: 'Fahrenheit Website',
     fields: [['name', 'Name'], ['email', 'Email'], ['company', 'Company'], ['phone', 'Phone'], ['message', 'Message']],
   },
+  pricingGuide: {
+    title: 'New quote request from the Pricing Guide landing page', subject: 'Pricing Guide Quote Request', to: [RCASAS, SBOSCH], fromName: 'Fahrenheit Website',
+    fields: [['name', 'Name'], ['email', 'Email'], ['interest', 'What they need'], ['pricing_path', 'Selected pricing path']],
+  },
+  pricingGuideChecklist: {
+    title: 'New checklist request from the Pricing Guide landing page', subject: 'Pricing Guide Checklist Request', to: [RCASAS, SBOSCH], fromName: 'Fahrenheit Website',
+    fields: [['name', 'Name'], ['email', 'Email']],
+  },
   quick: {
     title: 'Quick lead from the Promo page', subject: 'Get in Touch Request', to: [RCASAS, SBOSCH], fromName: 'Fahrenheit Website',
     fields: [['name', 'Name'], ['email', 'Email'], ['url', 'Business URL']],
@@ -46,7 +54,11 @@ const REQUIRED: Record<string, string[]> = {
   emailMarketing: ['name', 'email', 'company', 'phone', 'message'],
   quick: ['name', 'email', 'url'],
   cybermonday: ['name', 'email', 'company', 'website', 'interest'],
+  pricingGuide: ['name', 'email', 'interest'],
+  pricingGuideChecklist: ['name', 'email'],
 };
+
+const PRICING_GUIDE_NEEDS = ['Website redesign', 'Marketing retainer', 'Cold email', 'Not sure yet'];
 
 const CYBER_MONDAY_OFFERS = ['Email Marketing', 'Managed Hosting', 'Both'];
 
@@ -76,6 +88,7 @@ async function sendToGoHighLevel(kind: string, values: Record<string, string>, s
     message: values.message || '',
     serviceInterest: values.service_interest || values.interest || '',
     tier: values.tier || '',
+    pricingPath: values.pricing_path || '',
     sourcePage: kind,
     source: src.source,
     medium: src.medium,
@@ -116,6 +129,8 @@ export default async function (req: Request): Promise<Response> {
     for (const [key] of cfg.fields) {
       values[key] = clip((data as Record<string, unknown>)[key], key === 'message' ? 3000 : 300);
     }
+    // The checklist form only asks for an email; use it as the display name.
+    if (kind === 'pricingGuideChecklist' && !values.name) values.name = values.email;
     if (!values.name || !values.email) {
       return Response.json({ error: 'Name and email are required' }, { status: 400 });
     }
@@ -135,6 +150,9 @@ export default async function (req: Request): Promise<Response> {
       && (!required.includes('phone') || (/^[\d\s()+\-.]+$/.test(values.phone) && phoneDigits.length >= 7 && phoneDigits.length <= 15));
     if (kind === 'cybermonday' && !CYBER_MONDAY_OFFERS.includes(values.interest)) {
       return Response.json({ error: 'Please choose an offer' }, { status: 400 });
+    }
+    if (kind === 'pricingGuide' && !PRICING_GUIDE_NEEDS.includes(values.interest)) {
+      return Response.json({ error: 'Please choose what you need' }, { status: 400 });
     }
     if (!valid) {
       return Response.json({ error: 'Please complete all required fields with a valid email and phone number' }, { status: 400 });
