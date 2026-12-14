@@ -1,5 +1,4 @@
 import React, { useState, useEffect, useRef, Suspense, lazy } from 'react';
-import { Link } from 'react-router-dom';
 import { PATHS } from '@/components/pricingguide/pricingPaths';
 
 const loadPanels = () => import('@/components/pricingguide/PricingPanels');
@@ -88,55 +87,44 @@ export default function PromoPricingGuide() {
     setSelected(value);
   };
 
-  const goToQuote = () => document.getElementById('quote')?.scrollIntoView({ behavior: 'smooth' });
+  const scrollToId = (id) => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
+  const goToQuote = () => scrollToId('quote');
 
   return (
     <div className="promo-brand bg-background">
       <section ref={heroRef} className="py-8 px-5 lg:px-10 lg:py-14 border-b border-border bg-foreground text-background">
         <div className="max-w-3xl mx-auto">
-          <p className="text-xs uppercase tracking-widest text-accent-on-dark mb-3 font-body">Pricing guide</p>
+          <p className="text-xs uppercase tracking-widest text-accent-on-dark mb-3 font-body">Austin digital marketing agency</p>
           <h1 className="font-heading text-3xl md:text-5xl font-normal leading-[1.1] mb-3 text-background">
             Agency pricing, without the sales call
           </h1>
           <p className="text-background/80 font-body text-[15px] md:text-lg leading-relaxed mb-3">
-            You shouldn't have to book a call to find out what an agency costs. Here's what we charge, what's included, and how to compare us with anyone else you're considering.
+            You shouldn't have to book a call to find out what an agency costs. We publish our prices, explain what's in them, and show you how to compare us with anyone else you're considering.
           </p>
-          <p className="text-background/60 font-body text-xs md:text-sm mb-6">
+          <p className="text-background/70 font-body text-xs md:text-sm mb-5">
+            Websites from $7,500 · Marketing retainers from $3,500/mo · Cold email from $2,500/mo
+          </p>
+          <div className="flex flex-col sm:flex-row gap-3 mb-5">
+            <button
+              type="button"
+              onClick={() => scrollToId('pricing-guide')}
+              className="bg-accent text-white text-sm font-body font-medium px-6 py-3.5 rounded-sm hover:bg-accent/90 active:scale-[0.97] transition-all"
+            >
+              See our prices
+            </button>
+            <button
+              type="button"
+              onClick={() => scrollToId('quote')}
+              className="border border-background/40 text-background text-sm font-body font-medium px-6 py-3.5 rounded-sm hover:border-background/70 active:scale-[0.97] transition-all"
+            >
+              Get a quote
+            </button>
+          </div>
+          <p className="text-background/60 font-body text-xs md:text-sm">
             Austin agency since 2008 · 350+ clients served · Month-to-month retainers
           </p>
-          <p id="pricing-selector-label" className="text-xs uppercase tracking-widest text-background/60 mb-3 font-body">See what's included</p>
-          <div role="group" aria-labelledby="pricing-selector-label" className="grid grid-cols-2 md:grid-cols-4 gap-3">
-            {PATHS.map((p) => {
-              const active = selected === p.value;
-              return (
-                <button
-                  key={p.value}
-                  type="button"
-                  aria-pressed={active}
-                  aria-controls="pricing-panel"
-                  onClick={() => choose(p.value)}
-                  className={`min-h-[60px] px-3 py-3 rounded-sm border font-body text-center transition-colors active:scale-[0.97] flex flex-col items-center justify-center gap-0.5 ${
-                    active ? 'bg-accent border-accent text-white' : 'border-background/30 text-background hover:border-background/60'
-                  }`}
-                >
-                  <span className="text-sm font-medium">{p.label}</span>
-                  <span className={`text-xs font-normal leading-tight ${active ? 'text-white/80' : 'text-background/60'}`}>{PRICE_LINES[p.value]}</span>
-                </button>
-              );
-            })}
-          </div>
         </div>
       </section>
-
-      <div id="pricing-panel" aria-live="polite">
-        {selected && (
-          <section className="py-10 px-5 lg:px-10 border-b border-border bg-secondary/20">
-            <Suspense fallback={<div className="min-h-[200px]" />}>
-              <PricingPanels selected={selected} />
-            </Suspense>
-          </section>
-        )}
-      </div>
 
       <section className="py-12 md:py-16 px-5 lg:px-10 border-b border-border bg-card/40">
         <div className="max-w-7xl mx-auto">
@@ -153,11 +141,48 @@ export default function PromoPricingGuide() {
               </div>
             ))}
           </div>
-          <p className="mt-6 text-center">
-            <Link to="/pricing" className="text-sm font-body font-medium text-accent underline underline-offset-2">See our pricing for every plan</Link>
-          </p>
         </div>
       </section>
+
+      <section id="pricing-guide" className="py-12 md:py-16 px-5 lg:px-10 border-b border-border bg-secondary/30 scroll-mt-24">
+        <div className="max-w-5xl mx-auto">
+          <p className="text-xs uppercase tracking-widest text-muted-foreground mb-3 font-body">Pricing guide</p>
+          <h2 className="font-heading text-3xl md:text-4xl font-normal leading-[1.1] mb-3">What should a website or marketing agency cost?</h2>
+          <p className="text-muted-foreground font-body text-base leading-relaxed mb-6 max-w-2xl">
+            Pick what you're pricing to see what's included and what changes the cost.
+          </p>
+          <div role="group" aria-label="What are you pricing?" className="grid grid-cols-2 md:grid-cols-4 gap-3">
+            {PATHS.map((p) => {
+              const active = selected === p.value;
+              return (
+                <button
+                  key={p.value}
+                  type="button"
+                  aria-pressed={active}
+                  aria-controls="pricing-panel"
+                  onClick={() => choose(p.value)}
+                  className={`min-h-[60px] px-3 py-3 rounded-sm border font-body text-center transition-colors active:scale-[0.97] flex flex-col items-center justify-center gap-0.5 ${
+                    active ? 'bg-accent border-accent text-white' : 'border-border bg-background text-foreground hover:border-foreground/40'
+                  }`}
+                >
+                  <span className="text-sm font-medium">{p.label}</span>
+                  <span className={`text-xs font-normal leading-tight ${active ? 'text-white/80' : 'text-muted-foreground'}`}>{PRICE_LINES[p.value]}</span>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      <div id="pricing-panel" aria-live="polite">
+        {selected && (
+          <section className="py-10 px-5 lg:px-10 border-b border-border bg-secondary/20">
+            <Suspense fallback={<div className="min-h-[200px]" />}>
+              <PricingPanels selected={selected} />
+            </Suspense>
+          </section>
+        )}
+      </div>
 
       <Suspense fallback={null}>
         <PricingBelowFold pricingPath={storedPath} />
