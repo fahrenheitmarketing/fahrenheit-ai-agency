@@ -94,7 +94,7 @@ export default function PromoPricingGuide() {
     <div className="promo-brand bg-background">
       <section ref={heroRef} className="py-8 px-5 lg:px-10 lg:py-14 border-b border-border bg-foreground text-background">
         <div className="max-w-3xl mx-auto">
-          <p className="text-xs uppercase tracking-widest text-accent-on-dark mb-3 font-body">Austin digital marketing agency</p>
+          <p className="text-xs uppercase tracking-widest text-accent-on-dark mb-3 font-body">Fahrenheit Marketing · Austin, TX</p>
           <h1 className="font-heading text-3xl md:text-5xl font-normal leading-[1.1] mb-3 text-background">
             Agency pricing, without the sales call
           </h1>
@@ -131,6 +131,9 @@ export default function PromoPricingGuide() {
           <div className="mb-8 md:mb-10 text-center max-w-2xl mx-auto">
             <p className="text-xs uppercase tracking-widest text-muted-foreground mb-3 font-body">Why we show our prices</p>
             <h2 className="font-heading text-3xl md:text-4xl font-normal leading-[1.1]">Straight talk, starting with the price</h2>
+            <p className="text-muted-foreground font-body text-base leading-relaxed mt-4 max-w-[640px] mx-auto">
+              Fahrenheit Marketing is a digital marketing agency in Austin, Texas, working with clients across healthcare, eCommerce, legal and beyond. We'd rather earn your business with clear numbers than a sales pitch.
+            </p>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-0 border border-border rounded-sm overflow-hidden">
             {WHY.map((item, i) => (
