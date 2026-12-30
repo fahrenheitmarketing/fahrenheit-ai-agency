@@ -2,7 +2,7 @@ import { createClientFromRequest } from 'npm:@base44/sdk@0.8.25';
 import { escapeHtml, clip } from '../../shared/escapeHtml.ts';
 import { allow, clientIp } from '../../shared/rateLimit.ts';
 
-const CASE_STUDY_WEBHOOK_URL = 'https://services.leadconnectorhq.com/hooks/WspKR7CcmjKMcB8mjc7x/webhook-trigger/laimk1dn4730d4N3eues';
+const CASE_STUDY_WEBHOOK_URL = (Deno.env.get('CASE_STUDY_WEBHOOK_URL') || '').trim();
 
 // Forwards a saved case study request to the CRM webhook. Never throws; gives up after 3 seconds.
 async function forwardCaseStudyRequest(record: Record<string, string>): Promise<void> {
