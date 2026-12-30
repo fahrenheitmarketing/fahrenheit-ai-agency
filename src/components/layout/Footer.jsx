@@ -52,7 +52,10 @@ export default function Footer() {
           </div>
         </div>
         <div className="pt-6 md:pt-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
-          <p className="text-xs text-muted-foreground font-body">© {new Date().getFullYear()} Fahrenheit Marketing. All rights reserved.</p>
+          <div className="flex flex-col gap-1">
+            <p className="text-xs text-muted-foreground font-body">© {new Date().getFullYear()} Fahrenheit Marketing. All rights reserved.</p>
+            <address className="not-italic text-xs text-muted-foreground font-body">2500 West William Cannon Dr. #205, Austin, Texas 78745</address>
+          </div>
           <Link to="/digital-marketing-agency-austin-tx" className="text-xs text-muted-foreground hover:text-accent transition-colors font-body">Since 2008 · AI-First Today · Austin, Texas</Link>
         </div>
       </div>
