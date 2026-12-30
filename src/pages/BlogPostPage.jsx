@@ -24,8 +24,14 @@ const categoryColors = {
   'UX & Accessibility': 'bg-teal-100 text-teal-700',
 };
 
+// Old post slugs that now live at a new slug. Old URLs load the new post and redirect to its canonical path.
+const LEGACY_SLUGS = {
+  '2026-seo-strategy-answer-engine-optimization': 'seo-answer-engine-optimization',
+};
+
 export default function BlogPostPage() {
-  const { serviceSlug, postSlug } = useParams();
+  const { serviceSlug, postSlug: requestedSlug } = useParams();
+  const postSlug = LEGACY_SLUGS[requestedSlug] || requestedSlug;
   const [post, setPost] = useState(null);
   const [relatedPosts, setRelatedPosts] = useState([]);
   const [loading, setLoading] = useState(true);
