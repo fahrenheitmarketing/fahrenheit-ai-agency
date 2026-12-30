@@ -46,7 +46,7 @@ export default function HeroSection() {
               </span>
             </motion.h1>
 
-            <motion.h2
+            <motion.p
               initial={{ opacity: 0, y: 15 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.15 }}
@@ -54,7 +54,7 @@ export default function HeroSection() {
             >
               Choose the model that's right{' '}
               <span className="text-accent italic">for your business</span>.
-            </motion.h2>
+            </motion.p>
 
             <motion.p
               initial={{ opacity: 0, y: 10 }}
