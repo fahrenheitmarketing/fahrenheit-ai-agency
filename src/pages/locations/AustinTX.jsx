@@ -7,39 +7,39 @@ import { buildLocationSchema } from '@/lib/locationSchema';
 const schema = buildLocationSchema('Austin', ['Austin']);
 
 const services = [
-  {
-    heading: "SEO — Including AI Overviews & Generative Engine Optimization (GEO)",
-    body: "Search has changed. Google's AI Overviews now answer questions before users ever click a link, and tools like ChatGPT and Perplexity are becoming their own discovery channels. We build SEO strategies that target traditional rankings and optimize your brand's presence in AI-generated results — so you're visible wherever your customers are searching.",
-    link: "/services/seo",
-  },
-  {
-    heading: "Paid Search (PPC)",
-    body: "Google Ads and Microsoft Ads campaigns that are built around actual business outcomes, not vanity metrics. We manage bidding, audience targeting, ad creative, and conversion tracking end-to-end — and we report on what matters.",
-    link: "/services/sem",
-  },
-  {
-    heading: "Content Marketing",
-    body: "Content that earns rankings and builds authority. From service pages and location content to thought leadership and FAQ-driven articles structured for AI citation, we produce copy that works as hard as the strategy behind it.",
-    link: "/services/strategy",
-  },
-  {
-    heading: "Social Media Marketing",
-    body: "Paid and organic social across Meta, LinkedIn, and beyond. Whether you're running lead gen campaigns or building brand awareness, we manage creative, targeting, and performance reporting in one place.",
-    link: "/services/smm",
-  },
-  {
-    heading: "Web Development & CRO",
-    body: "Traffic without conversion is just noise. Our development team builds and optimizes websites that are fast, crawlable, and designed to turn visitors into leads — with A/B testing and conversion rate optimization built in, not bolted on.",
-    link: "/services/cro",
-  },
-];
+{
+  heading: "SEO — Including AI Overviews & Generative Engine Optimization (GEO)",
+  body: "Search has changed. Google's AI Overviews now answer questions before users ever click a link, and tools like ChatGPT and Perplexity are becoming their own discovery channels. We build SEO strategies that target traditional rankings and optimize your brand's presence in AI-generated results — so you're visible wherever your customers are searching.",
+  link: "/services/seo"
+},
+{
+  heading: "Paid Search (PPC)",
+  body: "Google Ads and Microsoft Ads campaigns that are built around actual business outcomes, not vanity metrics. We manage bidding, audience targeting, ad creative, and conversion tracking end-to-end — and we report on what matters.",
+  link: "/services/sem"
+},
+{
+  heading: "Content Marketing",
+  body: "Content that earns rankings and builds authority. From service pages and location content to thought leadership and FAQ-driven articles structured for AI citation, we produce copy that works as hard as the strategy behind it.",
+  link: "/services/strategy"
+},
+{
+  heading: "Social Media Marketing",
+  body: "Paid and organic social across Meta, LinkedIn, and beyond. Whether you're running lead gen campaigns or building brand awareness, we manage creative, targeting, and performance reporting in one place.",
+  link: "/services/smm"
+},
+{
+  heading: "Web Development & CRO",
+  body: "Traffic without conversion is just noise. Our development team builds and optimizes websites that are fast, crawlable, and designed to turn visitors into leads — with A/B testing and conversion rate optimization built in, not bolted on.",
+  link: "/services/cro"
+}];
+
 
 const clientTypes = [
-  "Multi-location healthcare and dental brands scaling across Texas cities, with tracking infrastructure and HIPAA-compliant attribution to match.",
-  "B2B companies in manufacturing and professional services generating qualified pipeline through search and paid media — not just impressions.",
-  "eCommerce brands driving revenue through integrated SEO, paid search, and email.",
-  "SaaS and tech businesses building authority and inbound demand in competitive national markets.",
-];
+"Multi-location healthcare and dental brands scaling across Texas cities, with tracking infrastructure and HIPAA-compliant attribution to match.",
+"B2B companies in manufacturing and professional services generating qualified pipeline through search and paid media — not just impressions.",
+"eCommerce brands driving revenue through integrated SEO, paid search, and email.",
+"SaaS and tech businesses building authority and inbound demand in competitive national markets."];
+
 
 
 export default function AustinTX() {
@@ -53,8 +53,8 @@ export default function AustinTX() {
             src={mediaUrl("https://media.base44.com/images/public/69e6c4bd9bbd15c86a9a4b38/5d925e722_cubes-pattern-right-corner-sideda9ee31.png")}
             alt="Decorative geometric cube pattern" aria-hidden="true"
             aria-hidden="true"
-            className="absolute top-0 right-0 w-[420px] pointer-events-none opacity-60 select-none"
-          />
+            className="absolute top-0 right-0 w-[420px] pointer-events-none opacity-60 select-none" />
+          
           <div className="relative max-w-7xl mx-auto">
             <p className="text-xs uppercase tracking-widest text-muted-foreground mb-6 font-body">
               Digital Marketing Agency · Austin, TX
@@ -63,8 +63,8 @@ export default function AustinTX() {
               Austin's Digital Marketing Agency — Built for How People Actually Search Today
             </h1>
             <div className="max-w-2xl space-y-4 text-muted-foreground font-body text-base md:text-lg leading-relaxed">
-              <p>
-                Austin businesses don't have a visibility problem — they have a competition problem. In one of the fastest-growing cities in the country, showing up in Google (and now in AI-generated answers) takes more than a decent website and a few blog posts. It takes a team that understands how search actually works in 2025 and beyond.
+              <p>Austin businesses don't have a visibility problem — they have a competition problem. In one of the fastest-growing cities in the country, showing up in Google (and now in AI-generated answers) takes more than a decent website and a few blog posts. It takes a team that understands how search actually works in 2027 and beyond.
+
               </p>
               <p>
                 Fahrenheit Marketing has been doing this since 2008. We're a full-service digital agency headquartered in Austin, and we work with businesses across healthcare, B2B, eCommerce, manufacturing, and professional services — helping them get found, get clicks, and turn traffic into revenue.
@@ -72,18 +72,18 @@ export default function AustinTX() {
             </div>
             <div className="flex flex-wrap gap-3 mt-8">
               {[
-                { label: "SEO Services", to: "/services/seo" },
-                { label: "Paid Search (PPC)", to: "/services/sem" },
-                { label: "Social Media", to: "/services/smm" },
-                { label: "CRO", to: "/services/cro" },
-                { label: "Strategy", to: "/services/strategy" },
-                { label: "Marketing Automation", to: "/services/marketing-automation" },
-                { label: "Software Development", to: "/services/software-development" },
-              ].map(({ label, to }) => (
-                <Link key={to} to={to} className="text-xs font-body font-medium px-4 py-2 rounded-sm border border-accent/40 text-accent hover:bg-accent hover:text-white transition-colors">
+              { label: "SEO Services", to: "/services/seo" },
+              { label: "Paid Search (PPC)", to: "/services/sem" },
+              { label: "Social Media", to: "/services/smm" },
+              { label: "CRO", to: "/services/cro" },
+              { label: "Strategy", to: "/services/strategy" },
+              { label: "Marketing Automation", to: "/services/marketing-automation" },
+              { label: "Software Development", to: "/services/software-development" }].
+              map(({ label, to }) =>
+              <Link key={to} to={to} className="text-xs font-body font-medium px-4 py-2 rounded-sm border border-accent/40 text-accent hover:bg-accent hover:text-white transition-colors">
                   {label} →
                 </Link>
-              ))}
+              )}
             </div>
           </div>
         </section>
@@ -99,12 +99,12 @@ export default function AustinTX() {
               </p>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-0">
-              {services.map((s, i) => (
-                <Link
-                  key={i}
-                  to={s.link}
-                  className="group border-t border-border py-8 pr-8 hover:bg-secondary/30 transition-colors -mx-0 px-6"
-                >
+              {services.map((s, i) =>
+              <Link
+                key={i}
+                to={s.link}
+                className="group border-t border-border py-8 pr-8 hover:bg-secondary/30 transition-colors -mx-0 px-6">
+                
                   <h3 className="font-heading text-xl font-normal mb-3 group-hover:text-accent transition-colors">
                     {s.heading}
                   </h3>
@@ -115,7 +115,7 @@ export default function AustinTX() {
                     Learn more →
                   </span>
                 </Link>
-              ))}
+              )}
             </div>
           </div>
         </section>
@@ -136,12 +136,12 @@ export default function AustinTX() {
               </p>
             </div>
             <div className="space-y-0">
-              {clientTypes.map((item, i) => (
-                <div key={i} className="border-t border-border py-6 flex gap-4">
+              {clientTypes.map((item, i) =>
+              <div key={i} className="border-t border-border py-6 flex gap-4">
                   <span className="text-accent font-heading text-lg mt-0.5">—</span>
                   <p className="text-sm font-body leading-relaxed text-foreground/80">{item}</p>
                 </div>
-              ))}
+              )}
               <div className="border-t border-border pt-6">
                 <p className="text-sm font-body font-medium text-foreground">We've been doing this since 2008. We're not experimenting on your budget.</p>
               </div>
@@ -190,14 +190,14 @@ export default function AustinTX() {
             </p>
             <Link
               to="/contact"
-              className="inline-flex items-center gap-2 bg-accent text-white text-sm font-medium px-6 py-3 rounded-sm hover:bg-accent/90 transition-colors font-body"
-            >
+              className="inline-flex items-center gap-2 bg-accent text-white text-sm font-medium px-6 py-3 rounded-sm hover:bg-accent/90 transition-colors font-body">
+              
               Book Your Free Discovery Call ↗
             </Link>
           </div>
         </section>
 
       </div>
-    </LocationLayout>
-  );
+    </LocationLayout>);
+
 }
