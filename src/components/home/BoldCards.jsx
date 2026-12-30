@@ -5,22 +5,22 @@ import { ArrowUpRight } from 'lucide-react';
 
 const items = [
   {
-    title: 'Established in 2008',
-    caption: 'Nearly two decades of building and scaling digital programs.',
-    stat: '18+ yrs',
-    link: '/about',
-  },
-  {
-    title: 'Month-to-Month Engagements',
-    caption: 'No long-term contracts. We earn your business every month.',
-    stat: 'No lock-in',
+    title: 'Monthly Retainers',
+    caption: 'Full-service marketing, month to month with no long-term contract.',
+    stat: 'From $3,500/mo',
     link: '/pricing',
   },
   {
-    title: 'Comprehensive Retainers',
-    caption: 'Full-service marketing programs starting from $3,500/month.',
-    stat: '$3,500/mo',
-    link: '/pricing',
+    title: 'Fixed-Bid Projects',
+    caption: 'A defined scope and price for one-time work.',
+    stat: 'One-time',
+    link: '/contact',
+  },
+  {
+    title: 'Managed Hosting & Security',
+    caption: 'Fast, hardened hosting with monitoring and incident response.',
+    stat: 'Fully managed',
+    link: '/services/managed-hosting',
   },
 ];
 
