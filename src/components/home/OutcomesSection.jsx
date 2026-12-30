@@ -32,7 +32,7 @@ export default function OutcomesSection() {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           {outcomes.map((o, i) => (
             <div key={i} className="bg-card border border-border rounded-sm shadow-sm p-8">
-              <p className="text-xs uppercase tracking-widest text-muted-foreground mb-6 font-body">{o.category}</p>
+              <h3 className="text-xs uppercase tracking-widest text-muted-foreground mb-6 font-body font-normal">{o.category}</h3>
               <p className="font-heading text-5xl md:text-6xl font-normal text-accent mb-2">{o.metric}</p>
               <p className="text-sm font-body text-foreground mb-3">{o.label}</p>
               <p className="text-sm text-muted-foreground font-body leading-relaxed">{o.description}</p>
