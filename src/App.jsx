@@ -90,7 +90,6 @@ const AuthenticatedApp = () => {
         <Route path="/digital-marketing-agency-kyle-buda-tx" element={<KyleBudaTX />} />
         <Route path="/digital-marketing-agency-bastrop-tx" element={<BastropTX />} />
         <Route path="/process" element={<Navigate to="/process/diagnose" replace />} />
-        <Route path="/sample-page" element={<Navigate to="/" replace />} />
         <Route path="/promo-retainer" element={<PromoRetainer />} />
         <Route path="/promo-website" element={<PromoWebsite />} />
         <Route path="/promo-pricing-guide" element={<PromoPricingGuide />} />
